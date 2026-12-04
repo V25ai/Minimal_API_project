@@ -1,6 +1,43 @@
 @TodoApi_HostAddress = http://localhost:5165
 
-GET {{TodoApi_HostAddress}}/weatherforecast/
+### Create a completed Todo
+POST {{TodoApi_HostAddress}}/todoitems
+Content-Type: application/json
+
+{
+  "name": "Walk the dog",
+  "isComplete": true
+}
+
+### Create an incomplete Todo
+POST {{TodoApi_HostAddress}}/todoitems
+Content-Type: application/json
+
+{
+  "name": "Buy milk",
+  "isComplete": false
+}
+
+### Get all Todo items
+GET {{TodoApi_HostAddress}}/todoitems
 Accept: application/json
 
-###
+### Get completed Todo items (this currently exposes the intentional filter mistake)
+GET {{TodoApi_HostAddress}}/todoitems/complete
+Accept: application/json
+
+### Get a Todo item by ID
+GET {{TodoApi_HostAddress}}/todoitems/1
+Accept: application/json
+
+### Update a Todo item
+PUT {{TodoApi_HostAddress}}/todoitems/1
+Content-Type: application/json
+
+{
+  "name": "Walk the dog",
+  "isComplete": false
+}
+
+### Delete a Todo item
+DELETE {{TodoApi_HostAddress}}/todoitems/1
