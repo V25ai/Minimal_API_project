@@ -6,7 +6,8 @@ Content-Type: application/json
 
 {
   "name": "Walk the dog",
-  "isComplete": true
+  "isComplete": true,
+  "secret": "private-data"
 }
 
 ### Create an incomplete Todo
@@ -22,7 +23,7 @@ Content-Type: application/json
 GET {{TodoApi_HostAddress}}/todoitems
 Accept: application/json
 
-### Get completed Todo items (this currently exposes the intentional filter mistake)
+### Get completed Todo items
 GET {{TodoApi_HostAddress}}/todoitems/complete
 Accept: application/json
 
@@ -30,7 +31,7 @@ Accept: application/json
 GET {{TodoApi_HostAddress}}/todoitems/1
 Accept: application/json
 
-### Update a Todo item
+### Replace a Todo item
 PUT {{TodoApi_HostAddress}}/todoitems/1
 Content-Type: application/json
 
@@ -39,5 +40,17 @@ Content-Type: application/json
   "isComplete": false
 }
 
+### Partially update a Todo item
+PATCH {{TodoApi_HostAddress}}/todoitems/1
+Content-Type: application/json
+
+{
+  "name": "Run errands"
+}
+
 ### Delete a Todo item
 DELETE {{TodoApi_HostAddress}}/todoitems/1
+
+### Confirm the Todo item was deleted
+GET {{TodoApi_HostAddress}}/todoitems/1
+Accept: application/json
