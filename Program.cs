@@ -18,7 +18,7 @@ app.MapGet("/todoitems", async (TodoDb db) =>
     await db.Todos.ToListAsync());
 
 app.MapGet("/todoitems/complete", async (TodoDb db) =>
-    await db.Todos.Where(todo => !todo.IsComplete).ToListAsync());
+    await db.Todos.Where(todo => todo.IsComplete).ToListAsync());
 
 app.MapGet("/todoitems/{id}", async (int id, TodoDb db) =>
     await db.Todos.FindAsync(id) is Todo todo
